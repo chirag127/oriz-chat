@@ -3,7 +3,7 @@ import { defineConfig } from 'astro/config'
 import react from '@astrojs/react'
 import sitemap from '@astrojs/sitemap'
 import tailwindcss from '@tailwindcss/vite'
-import VitePWA from '@vite-pwa/astro'
+import { AstroPWAIntegration as VitePWA } from '@vite-pwa/astro'
 
 export default defineConfig({
   site: 'https://chat.oriz.in',
@@ -14,7 +14,9 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       injectRegister: null,
-      includeAssets: ['favicon.svg', 'robots.txt', 'icons/*.svg'],
+      includeAssets: ['.well-known/assetlinks.json'],
+      includeManifest: false,
+      includeManifestIcons: false,
       manifest: {
         name: 'oriz Chat',
         short_name: 'Chat',
@@ -54,7 +56,7 @@ export default defineConfig({
           },
         ],
       },
-      workbox: {
+      generateSW: {
         globPatterns: ['**/*.{html,css,js,svg,png,ico,txt,webmanifest,woff,woff2}'],
         navigateFallback: '/',
         runtimeCaching: [
