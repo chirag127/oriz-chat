@@ -22,7 +22,7 @@
     "@fontsource-variable/nunito": "^5.2.5",
     "@tailwindcss/vite": "^4.1.13",
     "@vite-pwa/astro": "^2.0.0",
-    "astro": "^7.4.4",
+    "astro": "^7.4.14",
     "dompurify": "^3.4.17",
     "idb": "^8.0.4",
     "marked": "^18.1.2",
@@ -34,8 +34,15 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "playwright": "^1.64.1",
-    "typescript": "^7.0.2",
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.0",
     "vitest": "^5.0.5",
     "wrangler": "^4.156.0"
+  },
+  "overrides": {
+    "miniflare": {
+      "ws": "^8.23.0"
+    }
   }
 }

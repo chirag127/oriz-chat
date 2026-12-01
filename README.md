@@ -51,7 +51,7 @@ flowchart TD
 
 ## Tech stack
 
-- **Astro 6** static output.
+- **Astro 7** static output.
 - **React 19** islands.
 - **Tailwind CSS v4** with a bespoke per-site theme.
 - **[marked](https://marked.js.org/)** + **[DOMPurify](https://github.com/cure53/DOMPurify)** — markdown render + sanitize (lazy-loaded).
@@ -82,9 +82,10 @@ See the live app in action at **https://chat.oriz.in**.
 ## Quick start
 
 ```bash
-npm install --legacy-peer-deps
+npm ci --legacy-peer-deps
 npm run dev       # local dev server
-npm run test      # vitest unit tests (+ Playwright e2e)
+npm run check     # Astro and TypeScript diagnostics
+npm run test      # Vitest unit tests
 npm run build     # static build → dist/
 npm run deploy    # build + wrangler pages deploy (Cloudflare Pages)
 ```
